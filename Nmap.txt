@@ -1,0 +1,77 @@
+Task 2: Network Security & Scanning Report
+
+Intern Name: Pradeep Gusain
+
+Internship Program: Cybersecurity & Ethical Hacking
+
+Organization: ApexPlanet Software Pvt. Ltd.
+
+1. Objective
+
+The primary objective of this task is to perform reconnaissance, advanced network scanning, and vulnerability assessment on a target network to identify open ports, active services, and potential security weaknesses.
+
+2. Reconnaissance (Information Gathering)
+
+Before scanning, I conducted basic reconnaissance to understand the network layout:
+
+Tools Used: Nslookup, Whois.
+
+Technique: Active reconnaissance using Ping Sweeps to identify live hosts within the IP range 192.168.1.1 to 192.168.1.255.
+
+3. Network Scanning with Nmap (Zenmap GUI)
+
+Using Zenmap, the graphical user interface for Nmap, I performed an Intense Scan on the local network.
+
+Key Commands Executed:
+
+nmap -T4 -A -v 192.168.1.1-255
+
+-T4: Aggressive timing for faster results.
+
+-A: Enables OS detection, version detection, script scanning, and traceroute.
+
+-v: Verbose output to see progress.
+
+Findings:
+
+Active Hosts: Identified multiple active devices on the network.
+
+Open Ports: Found common open ports such as Port 80 (HTTP), Port 445 (Microsoft-DS), and Port 21 (FTP).
+
+Topology: Generated a graphical network map showing the distance between the attacker machine and targets.
+
+[Insert Screenshot of Zenmap Output and Topology here]
+
+4. Vulnerability Assessment (OpenVAS/GVM)
+
+After identifying open ports, I used OpenVAS (Greenbone Vulnerability Manager) to scan the target machines for known vulnerabilities (CVEs).
+
+Process: Configured a "Full and Fast Scan" against the target IP.
+
+Results: - Critical: Identified vulnerabilities related to outdated service versions.
+
+Medium/Low: Found configuration weaknesses in SSL/TLS certificates.
+
+[Insert Screenshot of OpenVAS Dashboard/Report here]
+
+5. Packet Analysis with Wireshark
+
+To understand the data flow, I used Wireshark to capture and analyze network traffic.
+
+Activity: Monitored FTP and HTTP traffic.
+
+Observation: Successfully filtered unencrypted packets to demonstrate how sensitive information (like credentials) can be intercepted if transmitted in plain text.
+
+[Insert Screenshot of Wireshark Packet Capture here]
+
+6. Firewall & Mitigation (iptables)
+
+To secure the environment, I implemented basic iptables rules:
+
+Goal: Block unauthorized port scanning attempts.
+
+Command: iptables -A INPUT -p tcp --dport 22 -j DROP (Example to block SSH).
+
+7. Conclusion
+
+In this task, I successfully moved from basic environment setup to active security testing. I learned how to identify live hosts, map network topology, and detect critical vulnerabilities using industry-standard tools. This knowledge is essential for performing comprehensive penetration testing.
